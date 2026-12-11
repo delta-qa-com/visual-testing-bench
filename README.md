@@ -99,8 +99,13 @@ counted apart, as an error.
 
 ## Our results
 
-Run on 11 December 2026, from France, Chrome on macOS, catalogue of delta-qa.com/detects of 5 December
-2026 (458 pairs), 2 passes, Delta-QA 3.3.5.
+Run on 11 December 2026, catalogue of delta-qa.com/detects of 5 December 2026 (458 pairs),
+2 passes, Delta-QA 3.3.5.
+
+- The bench, its browser (Chrome on macOS), Playwright and BackstopJS ran on an Apple M3 Pro laptop
+  (12 cores, 36 GB of RAM).
+- Delta-QA compared on one VPS: 4 vCPU, 8 GB of RAM. Its time includes sending the page from
+  the laptop and waiting for the verdict.
 
 | | Delta-QA Vision | Playwright `toHaveScreenshot` | BackstopJS |
 |---|---|---|---|
@@ -110,8 +115,8 @@ Run on 11 December 2026, from France, Chrome on macOS, catalogue of delta-qa.com
 | Errors | 0 | 0 | 0 |
 | Median time of a check | 1.57 s | 0.51 s | 0.90 s |
 
-- Times are not comparable as they stand: Delta-QA compares on its servers, the two others on the machine
-  of the bench. BackstopJS also launches its own browser at every check.
+- Times are not comparable as they stand: Delta-QA compares on the VPS above, across the network; the two
+  others compare on the laptop. BackstopJS also launches its own browser at every check.
 - Applitools Eyes: its terms of use forbid publishing the results of a test or a comparison of the
   service without Applitools' written consent. Run it yourself with your own account.
 - `score.mjs` lists every page behind each number.
