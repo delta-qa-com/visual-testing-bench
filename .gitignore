@@ -1,0 +1,4 @@
+node_modules/
+results*.json
+.bench-work/
+test-results/
